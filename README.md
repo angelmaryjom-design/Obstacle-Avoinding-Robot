@@ -1,4 +1,4 @@
-Obstacle Avoiding Robot
+## Obstacle Avoiding Robot
 
 ## About
 An Arduino-based obstacle avoiding robot
@@ -11,7 +11,7 @@ simulated using Tinkercad Circuits.
 - DC Motors
 
 ## Circuit Diagram
-![Circuit](Obstacle Avoiding Robot.png)
+![Obstacle Avoiding Robot.png](Obstacle Avoiding Robot.png)
 
 ## Source Code
 See obstacle_avoid_robot_code.ino
