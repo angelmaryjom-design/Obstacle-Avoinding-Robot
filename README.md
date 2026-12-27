@@ -11,10 +11,11 @@ simulated using Tinkercad Circuits.
 - DC Motors
 
 ## Circuit Diagram
-![Circuit](circuit_diagram.png)
+![Circuit](Obstacle Avoiding Robot.png)
 
 ## Source Code
-See obstacle_avoiding_robot.ino
+See obstacle_avoid_robot_code.ino
 
 ## Simulation
-[View Tinkercad Simulation](PASTE_YOUR_LINK_HERE)
+[View Tinkercad Simulation]
+(https://www.tinkercad.com/things/41clwv6WCYB/editel?returnTo=%2Fdashboard%2Fdesigns%2Fcircuits&sharecode=wxtjqQGdx29-nz8bfcPH3FRoqhVA9v2fG_Rj_gS8yp0))
