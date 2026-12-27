@@ -2,47 +2,64 @@
 \cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
 {\colortbl;\red255\green255\blue255;}
 {\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\paperw11900\paperh16840\margl1440\margr1440\vieww29200\viewh15800\viewkind0
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
-\f0\fs24 \cf0 const int sensorPin = 7;\
-const int R1 = 2, R2 = 3;   // right motor\
-const int L1 = 4, L2 = 5;   // left motor\
-const int LIMIT_CM = 20;\
+\f0\fs24 \cf0 // C++ code\
+//\
+/*\
+  Ping))) Sensor\
 \
-void motors(int r1, int r2, int l1, int l2) \{\
-  digitalWrite(R1, r1); digitalWrite(R2, r2);\
-  digitalWrite(L1, l1); digitalWrite(L2, l2);\
+  This sketch reads a PING))) ultrasonic\
+  rangefinder and returns the distance to the\
+  closest object in range. To do this, it sends a\
+  pulse to the sensor to initiate a reading, then\
+  listens for a pulse to return.  The length of\
+  the returning pulse is proportional to the\
+  distance of the object from the sensor.\
+\
+  The circuit:\
+   * +V connection of the PING))) attached to +5V\
+   * GND connection attached to ground\
+   * SIG connection attached to digital pin 7\
+\
+  http://www.arduino.cc/en/Tutorial/Ping\
+\
+  This example code is in the public domain.\
+*/\
+\
+int inches = 0;\
+\
+int cm = 0;\
+\
+long readUltrasonicDistance(int triggerPin, int echoPin)\
+\{\
+  pinMode(triggerPin, OUTPUT);  // Clear the trigger\
+  digitalWrite(triggerPin, LOW);\
+  delayMicroseconds(2);\
+  // Sets the trigger pin to HIGH state for 10 microseconds\
+  digitalWrite(triggerPin, HIGH);\
+  delayMicroseconds(10);\
+  digitalWrite(triggerPin, LOW);\
+  pinMode(echoPin, INPUT);\
+  // Reads the echo pin, and returns the sound wave travel time in microseconds\
+  return pulseIn(echoPin, HIGH);\
 \}\
-void forward()  \{ motors(LOW, HIGH, LOW, HIGH); \}\
-void backward() \{ motors(HIGH, LOW, HIGH, LOW); \}\
-void turn()     \{ motors(HIGH, LOW, LOW, HIGH); \}\
-void halt()     \{ motors(LOW, LOW, LOW, LOW); \}\
 \
-long readCm() \{\
-  pinMode(sensorPin, OUTPUT);\
-  digitalWrite(sensorPin, LOW);  delayMicroseconds(2);\
-  digitalWrite(sensorPin, HIGH); delayMicroseconds(5);\
-  digitalWrite(sensorPin, LOW);\
-  pinMode(sensorPin, INPUT);\
-  return pulseIn(sensorPin, HIGH, 30000) / 29 / 2;\
-\}\
-\
-void setup() \{\
-  pinMode(R1, OUTPUT); pinMode(R2, OUTPUT);\
-  pinMode(L1, OUTPUT); pinMode(L2, OUTPUT);\
+void setup()\
+\{\
   Serial.begin(9600);\
 \}\
 \
-void loop() \{\
-  long cm = readCm();\
-  Serial.println(cm);\
-  if (cm > 0 && cm < LIMIT_CM) \{   // 0 means no echo\
-    halt();     delay(300);\
-    backward(); delay(500);\
-    turn();     delay(500);\
-  \} else \{\
-    forward();\
-  \}\
-  delay(50);\
+void loop()\
+\{\
+  // measure the ping time in cm\
+  cm = 0.01723 * readUltrasonicDistance(7, 7);\
+  // convert to inches by dividing by 2.54\
+  inches = (cm / 2.54);\
+  Serial.print(inches);\
+  Serial.print("in, ");\
+  Serial.print(cm);\
+  Serial.println("cm");\
+  delay(100); // Wait for 100 millisecond(s)\
 \}}
